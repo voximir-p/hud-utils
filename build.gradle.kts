@@ -40,9 +40,7 @@ dependencies {
 }
 
 tasks.named<Copy>("processResources") {
-    val stringProperties = project.properties
-        .filterValues { it is String }
-        .mapValues { it.value.toString() }
+    val stringProperties = providers.gradlePropertiesPrefixedBy("").get()
 
     // Groovy template expansion treats dots as property traversal (a.b.c), so
     // expose underscore aliases for dotted gradle property names.
