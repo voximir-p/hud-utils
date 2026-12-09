@@ -49,7 +49,7 @@ public class HudDisplay {
             message.append(String.format("§6XYZ§r %d %d %d", (long) player.getX(), (long) player.getY(), (long) player.getZ()));
         }
 
-        if (showDays || showTime) {
+        if (showCoordinates && (showDays || showTime)) {
             message.append(" §6|§r ");
         }
 
