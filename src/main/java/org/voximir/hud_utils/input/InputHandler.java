@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 import org.voximir.hud_utils.HudUtils;
 import org.voximir.hud_utils.config.SettingsGuiFactory;
 import org.voximir.hud_utils.hud.HudDisplay;
@@ -23,8 +22,8 @@ public final class InputHandler {
     }
 
     public static void registerKeys() {
-        TOGGLE_KEY = registerKey("toggle", GLFW.GLFW_KEY_H, KeyCategories.HUD_UTILS_CATEGORY);
-        SETTINGS_KEY = registerKey("settings", GLFW.GLFW_KEY_F12, KeyCategories.HUD_UTILS_CATEGORY);
+        TOGGLE_KEY = registerKey("toggle", InputConstants.KEY_H, KeyCategories.HUD_UTILS_CATEGORY);
+        SETTINGS_KEY = registerKey("settings", InputConstants.KEY_F12, KeyCategories.HUD_UTILS_CATEGORY);
     }
 
     public static void registerEvents() {
@@ -54,7 +53,7 @@ public final class InputHandler {
 
     private static KeyMapping registerKey(String id, int code, KeyMapping.Category category) {
         return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(KEY_TRANSLATION_PREFIX.dot(id).asString(), InputConstants.Type.KEYSYM, code, category)
+                new KeyMapping(KEY_TRANSLATION_PREFIX.dot(id).asString(), InputConstants.Type.KEYBOARD, code, category)
         );
     }
 }
